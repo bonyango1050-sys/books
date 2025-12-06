@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenya Book Hub | Digital Library & Publishing Platform</title>
+    <meta name="description" content="Explore, read, and share books from Kenya and beyond. A complete digital library platform with publishing tools.">
+    
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700;900&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#home" id="logoLink" class="logo" data-page="home">
+                <div class="logo-text">
+                    <span class="logo-main">Kenya Book Hub</span>
+                    <span class="logo-tagline">Digital Library & Publishing</span>
+                </div>
+            </a>
+            
+            <nav class="nav-desktop">
+                <a href="#home" class="nav-link active" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#books"  class="nav-link" data-page="books">
+                    <i class="fas fa-book"></i> Books
+                </a>
+                <a href="#upload" class="nav-link" data-page="upload">
+                    <i class="fas fa-upload"></i> Upload
+                </a>
+                <a href="#feedback" class="nav-link" data-page="feedback">
+                    <i class="fas fa-comment-alt"></i> Feedback
+                </a>
+                <a href="#about" class="nav-link" data-page="about">
+                    <i class="fas fa-info-circle"></i> About
+                </a>
+                <a href="donate.html" class="nav-link" style="color: #27ae60; font-weight: 600;">
+                    <i class="fas fa-heart"></i> Donate
+                </a>
+            </nav>
+            
+            <div class="header-controls">
+                <!-- Dark mode toggle removed as requested -->
+
+                <div class="user-actions" id="userActions">
+                    <!-- Authentication removed — placeholder for future features -->
+                </div>
+
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle mobile menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        
+        <nav class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="#home" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#books" class="nav-link" data-page="books"><i class="fas fa-book"></i> Books</a></li>
+                <li><a href="#upload" class="nav-link" data-page="upload"><i class="fas fa-upload"></i> Upload</a></li>
+                <li><a href="#feedback" class="nav-link" data-page="feedback"><i class="fas fa-comment-alt"></i> Feedback</a></li>
+                <li><a href="#about" class="nav-link" data-page="about"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="donate.html" class="nav-link" style="color: #27ae60; font-weight: 600;"><i class="fas fa-heart"></i> Donate</a></li>
+                <li class="mobile-auth" id="mobileAuth">
+                    <!-- Authentication removed for now -->
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Home Page -->
+        <section id="homePage" class="page active">
+            <div class="hero">
+                <div class="container hero-container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Discover & Share Kenyan Literature</h1>
+                        <p class="hero-subtitle">A digital library dedicated to preserving and promoting Kenyan stories. Explore thousands of books, upload your own work, and join our community of readers and writers.</p>
+                        <div class="hero-actions">
+                            <a href="#books" class="btn btn-primary btn-lg" data-page="books">
+                                <i class="fas fa-book-reader"></i> Browse Books
+                            </a>
+                            <a href="#upload" class="btn btn-secondary btn-lg" data-page="upload">
+                                <i class="fas fa-cloud-upload-alt"></i> Upload Your Book
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-book"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="container">
+                    <h2 class="section-title">Why Choose Kenya Book Hub</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3>Extensive Collection</h3>
+                            <p>Access thousands of books across all genres, from classic literature to contemporary works by Kenyan authors.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                            <h3>Easy Publishing</h3>
+                            <p>Share your own work with our community. Upload books in PDF format with our simple upload system.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Community Driven</h3>
+                            <p>Join discussions, provide feedback, and help improve our library by reporting issues or requesting books.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3>Mobile Friendly</h3>
+                            <p>Read books on any device. Our responsive design ensures a great experience on phones, tablets, and desktops.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalBooks">1,247</div>
+                            <div class="stat-label">Books Available</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalAuthors">342</div>
+                            <div class="stat-label">Authors</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalUploads">89</div>
+                            <div class="stat-label">Books Uploaded This Month</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="activeUsers">5,231</div>
+                            <div class="stat-label">Active Readers</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Books Preview -->
+            <section class="recent-books">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Recently Added Books</h2>
+                        <a href="#books" class="btn btn-outline" data-page="books">View All <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="books-grid" id="recentBooksGrid">
+                        <!-- Recent books will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </section>
+    
+        <!-- Admin Page (hidden unless admin) -->
+        <section id="adminPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">Admin — Review Uploaded Books</h1>
+                    <p class="page-subtitle">Approve or reject books submitted by users.</p>
+                </div>
+
+                <div class="admin-content">
+                    <div id="adminPendingList">
+                        <!-- Pending books will be loaded here for admins -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Books Page -->
+        <section id="booksPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">Book Collection</h1>
+                    <p class="page-subtitle">Browse our extensive collection of books from Kenyan authors and beyond</p>
+                </div>
+
+                <!-- Search & Filters -->
+                <div class="search-filters">
+                    <div class="search-container">
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" class="search-input" id="searchInput" placeholder="Search books by title, author, or category...">
+                            <button class="search-clear" id="searchClear" aria-label="Clear search">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filters-container">
+                        <div class="filter-group">
+                            <h3 class="filter-title">Categories</h3>
+                            <div class="filter-buttons" id="categoryFilters">
+                                <!-- Categories loaded dynamically -->
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h3 class="filter-title">Sort By</h3>
+                            <select class="sort-select" id="sortSelect">
+                                <option value="date_desc">Newest First</option>
+                                <option value="date_asc">Oldest First</option>
+                                <option value="title_asc">Title (A-Z)</option>
+                                <option value="title_desc">Title (Z-A)</option>
+                                <option value="author_asc">Author (A-Z)</option>
+                                <option value="popular">Most Popular</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Books Grid -->
+                <div class="books-section">
+                    <div class="books-grid" id="booksGrid">
+                        <!-- Books loaded dynamically -->
+                    </div>
+                    
+                    <!-- Empty State -->
+                    <div class="empty-state hidden" id="emptyState">
+                        <div class="empty-state-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>No books found</h3>
+                        <p>Try adjusting your search or filter criteria</p>
+                        <button class="btn btn-primary" id="resetFilters">Reset Filters</button>
+                    </div>
+                    
+                    <!-- Loading State -->
+                    <div class="loading-state" id="loadingState">
+                        <div class="spinner"></div>
+                        <p>Loading books...</p>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" id="pagination">
+                    <!-- Pagination loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Page -->
+        <section id="uploadPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">Upload Your Book</h1>
+                    <p class="page-subtitle">Share your work with our community. Upload books in PDF format (max 20MB)</p>
+                </div>
+
+                <div class="upload-container">
+                    <div class="upload-card">
+                        <div class="upload-header">
+                            <h2><i class="fas fa-cloud-upload-alt"></i> Book Upload Form</h2>
+                            <p>Fill in the details below to publish your book</p>
+                        </div>
+
+                        <form id="uploadForm" class="upload-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="bookTitle">Book Title *</label>
+                                    <input type="text" id="bookTitle" name="title" required 
+                                           placeholder="Enter the full title of your book">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="bookAuthor">Author Name *</label>
+                                    <input type="text" id="bookAuthor" name="author" required 
+                                           placeholder="Enter author's full name">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="bookCategory">Category *</label>
+                                    <select id="bookCategory" name="category" required>
+                                        <option value="">Select a category</option>
+                                        <option value="Fiction">Fiction</option>
+                                        <option value="Non-Fiction">Non-Fiction</option>
+                                        <option value="Academic">Academic</option>
+                                        <option value="Biography">Biography</option>
+                                        <option value="Poetry">Poetry</option>
+                                        <option value="Drama">Drama</option>
+                                        <option value="Children">Children's Literature</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="bookYear">Publication Year</label>
+                                    <input type="number" id="bookYear" name="year" 
+                                           min="1500" max="2025"
+                                           placeholder="e.g., 2023">
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="bookDescription">Description *</label>
+                                    <textarea id="bookDescription" name="description" rows="4" required
+                                              placeholder="Provide a brief description of your book..."></textarea>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="bookFile">Book File (PDF only, max 50MB) *</label>
+                                    <div class="file-upload-area" id="fileUploadArea">
+                                        <i class="fas fa-file-pdf"></i>
+                                        <p>Drag & drop your PDF file here or click to browse</p>
+                                        <input type="file" id="bookFile" name="bookFile" 
+                                               accept=".pdf" required hidden>
+                                        <button type="button" class="btn btn-outline" id="browseFileBtn">
+                                            Browse Files
+                                        </button>
+                                        <div class="file-info" id="fileInfo"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="bookCover">Cover Image (Optional)</label>
+                                    <div class="file-upload-area" id="coverUploadArea">
+                                        <i class="fas fa-image"></i>
+                                        <p>Upload a cover image (JPG/PNG, max 5MB)</p>
+                                        <input type="file" id="bookCover" name="cover" 
+                                               accept=".jpg,.jpeg,.png" hidden>
+                                        <button type="button" class="btn btn-outline" id="browseCoverBtn">
+                                            Browse Images
+                                        </button>
+                                        <div class="file-info" id="coverInfo"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <div class="form-check">
+                                        <input type="checkbox" id="termsAgreement" name="terms" required>
+                                        <label for="termsAgreement">
+                                            I confirm that I have the right to distribute this book and agree to the 
+                                            <a href="legal.html#terms" class="link" target="_blank">Terms of Service</a>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="reset" class="btn btn-outline">
+                                    <i class="fas fa-redo"></i> Reset Form
+                                </button>
+                                <button type="submit" class="btn btn-primary" id="submitUploadBtn">
+                                    <i class="fas fa-upload"></i> Upload Book
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="upload-guidelines">
+                        <h3><i class="fas fa-info-circle"></i> Upload Guidelines</h3>
+                        <ul class="guidelines-list">
+                            <li><i class="fas fa-check-circle"></i> Only PDF files are accepted (max 50MB)</li>
+                            <li><i class="fas fa-check-circle"></i> Ensure you have copyright permission to distribute the book</li>
+                            <li><i class="fas fa-check-circle"></i> Provide accurate metadata for better discoverability</li>
+                            <li><i class="fas fa-check-circle"></i> High-quality cover images improve engagement</li>
+                            <li><i class="fas fa-check-circle"></i> Books will be reviewed before publishing (24-48 hours)</li>
+                            <li><i class="fas fa-check-circle"></i> You retain all rights to your work</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback Page -->
+        <section id="feedbackPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">Feedback & Support</h1>
+                    <p class="page-subtitle">Help us improve Kenya Book Hub. Your feedback is valuable to us.</p>
+                </div>
+
+                <div class="feedback-container">
+                    <div class="feedback-card">
+                        <div class="feedback-header">
+                            <h2><i class="fas fa-comment-dots"></i> Send Feedback</h2>
+                            <p>Select a category and provide details about your feedback</p>
+                        </div>
+
+                        <form id="feedbackForm" class="feedback-form">
+                            <div class="form-group">
+                                <label for="feedbackCategory">Category *</label>
+                                <select id="feedbackCategory" name="category" required>
+                                    <option value="">Select a category</option>
+                                    <option value="missing_book">Missing Book Request</option>
+                                    <option value="bug_report">Bug Report</option>
+                                    <option value="feature_request">Feature Request</option>
+                                    <option value="content_issue">Content Issue</option>
+                                    <option value="upload_problem">Upload Problem</option>
+                                    <option value="general_feedback">General Feedback</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feedbackSubject">Subject *</label>
+                                <input type="text" id="feedbackSubject" name="subject" required 
+                                       placeholder="Brief summary of your feedback">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feedbackDetails">Details *</label>
+                                <textarea id="feedbackDetails" name="details" rows="5" required
+                                          placeholder="Please provide as much detail as possible..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feedbackEmail">Your Email *</label>
+                                <input type="email" id="feedbackEmail" name="email" required 
+                                       placeholder="Your email address (we'll respond here)">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="feedbackPriority">Priority</label>
+                                <select id="feedbackPriority" name="priority">
+                                    <option value="low">Low - General feedback</option>
+                                    <option value="medium" selected>Medium - Issue affecting usage</option>
+                                    <option value="high">High - Critical issue</option>
+                                </select>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Send Feedback
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="feedback-info">
+                        <div class="info-card">
+                            <h3><i class="fas fa-envelope"></i> Response Time</h3>
+                            <p>We aim to respond to all feedback within 48 hours. Critical issues are prioritized.</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h3><i class="fas fa-book"></i> Request a Book</h3>
+                            <p>Can't find a book you're looking for? Use the "Missing Book Request" category to let us know.</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h3><i class="fas fa-bug"></i> Report Issues</h3>
+                            <p>Found a bug? Please provide detailed steps to reproduce the issue for faster resolution.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Status -->
+                <div class="feedback-status">
+                    <h3><i class="fas fa-history"></i> Recent Feedback Status</h3>
+                    <div class="status-list" id="feedbackStatusList">
+                        <!-- Feedback status will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="aboutPage" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1 class="page-title">About Kenya Book Hub</h1>
+                    <p class="page-subtitle">Our mission to preserve and promote Kenyan literature</p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-section">
+                        <h2>Our Vision</h2>
+                        <p>Kenya Book Hub was founded with a clear vision: to create a comprehensive digital library that preserves Kenyan literature and makes it accessible to readers worldwide. We believe that stories shape our identity and understanding of the world.</p>
+                    </div>
+
+                    <div class="about-section">
+                        <h2>What We Offer</h2>
+                        <div class="offerings-grid">
+                            <div class="offering-card">
+                                <h3><i class=""></i> Digital Library</h3>
+                                <p>A growing collection of books from Kenyan authors across all genres and time periods.</p>
+                            </div>
+                            <div class="offering-card">
+                                <h3><i class=""></i> Publishing Platform</h3>
+                                <p>A space for emerging writers to share their work with a supportive community.</p>
+                            </div>
+                            <div class="offering-card">
+                                <h3><i class=""></i> Community Hub</h3>
+                                <p>Connect with other readers, join discussions, and participate in literary events.</p>
+                            </div>
+                            <div class="offering-card">
+                                <h3><i class=""></i> Research Tools</h3>
+                                <p>Advanced search and categorization to help scholars and enthusiasts find relevant works.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-section">
+                        <h2>Contact Information</h2>
+                        <div class="contact-info">
+                            <p><i class="fas fa-envelope"></i> <strong>Email:</strong> ethanodhiambo5@gmail.com</p>
+                            <p><i class="fas fa-phone"></i> <strong>Phone:</strong> +254 792 843 102</p>
+                            <p><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> Nairobi, Kenya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div>
+                            <span class="footer-logo-text">Kenya Book Hub</span>
+                            <span class="footer-tagline">Digital Library & Publishing</span>
+                        </div>
+                    </div>
+                    <p class="footer-mission">Preserving and promoting Kenyan literature for future generations.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                        <li><a href="#home" data-page="home">Home</a></li>
+                        <li><a href="#books" data-page="books">Books</a></li>
+                        <li><a href="#upload" data-page="upload">Upload</a></li>
+                        <li><a href="#feedback" data-page="feedback">Feedback</a></li>
+                        <li><a href="#about" data-page="about">About</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="legal.html#terms"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                        <li><a href="legal.html#privacy"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                        <li><a href="legal.html#copyright"><i class="fas fa-chevron-right"></i> Copyright Information</a></li>
+                        <li><a href="legal.html#dmca"><i class="fas fa-chevron-right"></i> DMCA</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="newsletter">
+                        <p>Subscribe to our newsletter</p>
+                        <div class="newsletter-form">
+                            <input type="email" id="newsletterEmail" placeholder="Your email">
+                            <button type="button" id="newsletterBtn"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 Kenya Book Hub. All rights reserved.</p>
+                <p>Developed for the Kenyan literary community</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Authentication modal removed per user request -->
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

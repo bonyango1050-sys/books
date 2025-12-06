@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Kenya Book Hub | Donate via M-PESA</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            background: #FDF9F3;
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: #FFFFFF;
+            box-shadow: 0 2px 15px rgba(93, 78, 55, 0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: #D35400;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-main {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: #5D4E37;
+            line-height: 1;
+        }
+        
+        .logo-tagline {
+            font-size: 0.8rem;
+            color: #757575;
+            margin-top: 0.25rem;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #D35400;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            background: rgba(211, 84, 0, 0.1);
+        }
+        
+        /* Donation Panel Styles */
+        .donate-container {
+            max-width: 500px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        
+        .donate-card {
+            background: #FFFFFF;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2.5rem;
+            text-align: center;
+        }
+        
+        .donate-icon {
+            font-size: 3.5rem;
+            color: #D35400;
+            margin-bottom: 1.5rem;
+        }
+        
+        .donate-title {
+            color: #5D4E37;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .donate-subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+        
+        /* Amount Selection */
+        .amount-selection {
+            margin: 2rem 0;
+        }
+        
+        .amount-selection h3 {
+            margin-bottom: 1rem;
+            color: #5D4E37;
+        }
+        
+        .amount-suggestions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .suggestion-btn {
+            padding: 1rem 0.5rem;
+            border: 2px solid #E0E0E0;
+            background: #FFFFFF;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .suggestion-btn:hover {
+            border-color: #D35400;
+        }
+        
+        .suggestion-btn.active {
+            background: #D35400;
+            color: white;
+            border-color: #D35400;
+        }
+        
+        .amount-input-group {
+            margin-top: 1.5rem;
+        }
+        
+        .amount-input-group label {
+            display: block;
+            text-align: left;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .amount-input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .amount-input-wrapper:focus-within {
+            border-color: #D35400;
+            box-shadow: 0 0 0 3px rgba(211, 84, 0, 0.1);
+        }
+        
+        .currency-prefix {
+            padding: 0.75rem 1rem;
+            background: #F5F5F5;
+            color: #666;
+            font-weight: 600;
+            border-right: 2px solid #E0E0E0;
+        }
+        
+        .amount-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            outline: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: #FFFFFF;
+            color: #333;
+            width: 100%;
+        }
+        
+        .amount-input::placeholder {
+            color: #999;
+            font-weight: normal;
+        }
+        
+        /* Phone Input */
+        .phone-input {
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        
+        .phone-input label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .input-group {
+            display: flex;
+            align-items: center;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group:focus-within {
+            border-color: #D35400;
+            box-shadow: 0 0 0 3px rgba(211, 84, 0, 0.1);
+        }
+        
+        .phone-prefix {
+            padding: 0.75rem 1rem;
+            background: #F5F5F5;
+            color: #666;
+            font-weight: 600;
+            border-right: 2px solid #E0E0E0;
+        }
+        
+        .phone-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: #FFFFFF;
+            color: #333;
+            width: 100%;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+        
+        .phone-input input::placeholder {
+            color: #999;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: normal;
+        }
+        
+        .input-error {
+            border-color: #e74c3c !important;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+            text-align: left;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        /* Donate Button */
+        .donate-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #D35400;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+        
+        .donate-btn:hover:not(:disabled) {
+            background: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(211, 84, 0, 0.3);
+        }
+        
+        .donate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Status Messages */
+        .status-message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: none;
+            text-align: left;
+        }
+        
+        .status-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .status-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .status-message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+        
+        /* Footer */
+        .donate-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #E0E0E0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .donate-footer p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .main-footer {
+            background: #5D4E37;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            .donate-card {
+                padding: 1.5rem;
+            }
+            
+            .amount-suggestions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .back-link {
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">Kenya Book Hub</span>
+                    <span class="logo-tagline">Support Our Library</span>
+                </div>
+            </a>
+            
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Library
+            </a>
+        </div>
+    </header>
+
+    <!-- Donation Panel -->
+    <main class="donate-container">
+        <div class="donate-card">
+            <div class="donate-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            
+            <h1 class="donate-title">Support Kenya Book Hub</h1>
+            <p class="donate-subtitle">Help us keep the library running. Any amount helps!</p>
+            
+            <!-- Status Message -->
+            <div id="statusMessage" class="status-message"></div>
+            
+            <!-- Amount Input -->
+            <div class="amount-selection">
+                <h3>Donation Amount</h3>
+                
+                <!-- Quick Suggestions -->
+                <div class="amount-suggestions">
+                    <button class="suggestion-btn" data-amount="100">KES 100</button>
+                    <button class="suggestion-btn" data-amount="250">KES 250</button>
+                    <button class="suggestion-btn" data-amount="500">KES 500</button>
+                    <button class="suggestion-btn" data-amount="1000">KES 1,000</button>
+                    <button class="suggestion-btn" data-amount="2000">KES 2,000</button>
+                    <button class="suggestion-btn" data-amount="5000">KES 5,000</button>
+                </div>
+                
+                <!-- Main Amount Input -->
+                <div class="amount-input-group">
+                    <label for="amount">Enter Amount (KES)</label>
+                    <div class="amount-input-wrapper">
+                        <span class="currency-prefix">KES</span>
+                        <input type="number" 
+                               id="amount" 
+                               class="amount-input"
+                               placeholder="Enter amount (min 10)"
+                               min="10"
+                               max="150000"
+                               step="1"
+                               required>
+                    </div>
+                    <div id="amountError" class="error-message">
+                        Minimum amount is KES 10
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Phone Input -->
+            <div class="phone-input">
+                <label for="phone">M-PESA Phone Number</label>
+                <div class="input-group">
+                    <span class="phone-prefix">+254</span>
+                    <input type="tel" 
+                           id="phone" 
+                           placeholder="7XX XXX XXX"
+                           pattern="[0-9]{9}"
+                           maxlength="9"
+                           required>
+                </div>
+                <div id="phoneError" class="error-message">
+                    Enter a valid 9-digit Kenyan phone number starting with 7 or 1
+                </div>
+            </div>
+            
+            <!-- Donate Button -->
+            <button class="donate-btn" id="donateBtn" disabled>
+                <i class="fas fa-paper-plane"></i>
+                <span id="btnText">Send M-PESA Request</span>
+            </button>
+            
+            <!-- Help Text -->
+            <div class="donate-footer">
+                <p><i class="fas fa-lock"></i> Secure payment via Safaricom M-PESA</p>
+                <p><i class="fas fa-bolt"></i> Instant STK Push to your phone</p>
+                <p><i class="fas fa-info-circle"></i> Minimum amount: KES 10</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2023 Kenya Book Hub. All donations help maintain our library.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const suggestionButtons = document.querySelectorAll('.suggestion-btn');
+        const amountInput = document.getElementById('amount');
+        const phoneInput = document.getElementById('phone');
+        const donateBtn = document.getElementById('donateBtn');
+        const btnText = document.getElementById('btnText');
+        const statusMessage = document.getElementById('statusMessage');
+        const amountError = document.getElementById('amountError');
+        const phoneError = document.getElementById('phoneError');
+        
+        // State
+        let selectedAmount = 0;
+        let isAmountValid = false;
+        let isPhoneValid = false;
+        
+        // Initialize
+        function init() {
+            // Amount input validation
+            amountInput.addEventListener('input', function() {
+                const value = parseFloat(this.value);
+                
+                // Remove active class from all suggestion buttons
+                suggestionButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Validate amount
+                if (!value || value < 10) {
+                    isAmountValid = false;
+                    amountError.classList.add('show');
+                    this.parentElement.classList.add('input-error');
+                } else {
+                    isAmountValid = true;
+                    selectedAmount = Math.floor(value); // Remove decimals
+                    this.value = selectedAmount; // Update input with whole number
+                    amountError.classList.remove('show');
+                    this.parentElement.classList.remove('input-error');
+                }
+                
+                updateDonateButton();
+            });
+            
+            // Phone input validation
+            phoneInput.addEventListener('input', function() {
+                // Remove non-digits
+                this.value = this.value.replace(/\D/g, '');
+                
+                // Limit to 9 digits
+                if (this.value.length > 9) {
+                    this.value = this.value.slice(0, 9);
+                }
+                
+                // Validate phone - must start with 7 or 1
+                validatePhoneNumber(this.value);
+                
+                updateDonateButton();
+            });
+            
+            // Phone input on blur (when user leaves the field)
+            phoneInput.addEventListener('blur', function() {
+                validatePhoneNumber(this.value);
+            });
+            
+            // Suggestion buttons
+            suggestionButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    suggestionButtons.forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Set amount in input
+                    selectedAmount = parseInt(this.dataset.amount);
+                    amountInput.value = selectedAmount;
+                    
+                    // Trigger validation
+                    amountInput.dispatchEvent(new Event('input'));
+                });
+            });
+            
+            // Donate button click
+            donateBtn.addEventListener('click', async function() {
+                if (!isAmountValid || !isPhoneValid) {
+                    showStatus('Please fix errors above before submitting', 'error');
+                    return;
+                }
+                
+                // Format phone number
+                const phoneNumber = '+254' + phoneInput.value;
+                
+                // Show loading state
+                const originalHTML = donateBtn.innerHTML;
+                donateBtn.disabled = true;
+                donateBtn.innerHTML = `
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>Sending request...</span>
+                `;
+                
+                // Call actual API function
+                try {
+                    const result = await sendToBackend(phoneNumber, selectedAmount);
+                    
+                    if (result.success) {
+                        showStatus(`
+                            <div style="text-align: left;">
+                                <i class="fas fa-check-circle"></i>
+                                <strong>Payment request sent!</strong>
+                                <br><br>
+                                Please check your phone (${phoneNumber}) 
+                                and enter your M-PESA PIN to complete the payment of 
+                                <strong>KES ${selectedAmount.toLocaleString()}</strong>.
+                                <br><br>
+                                <small>Reference: ${result.transactionId || 'N/A'}</small>
+                            </div>
+                        `, 'success');
+                        
+                        // Reset form after 5 seconds
+                        setTimeout(resetForm, 5000);
+                        
+                    } else {
+                        throw new Error(result.message || 'Payment failed');
+                    }
+                    
+                } catch (error) {
+                    console.error('Payment error:', error);
+                    
+                    // Show error message
+                    showStatus(`
+                        <i class="fas fa-exclamation-circle"></i>
+                        <strong>Error:</strong> ${error.message || 'Failed to send request. Please try again.'}
+                    `, 'error');
+                    
+                    // Reset button
+                    donateBtn.innerHTML = originalHTML;
+                    donateBtn.disabled = false;
+                }
+            });
+            
+            // Enter key submission
+            amountInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !donateBtn.disabled) {
+                    donateBtn.click();
+                }
+            });
+            
+            phoneInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !donateBtn.disabled) {
+                    donateBtn.click();
+                }
+            });
+            
+            // Set initial placeholder with example
+            phoneInput.placeholder = "712 345 678";
+        }
+        
+        // Validate phone number
+        function validatePhoneNumber(phone) {
+            // Must be exactly 9 digits
+            if (phone.length !== 9) {
+                isPhoneValid = false;
+                phoneError.textContent = phone.length === 0 
+                    ? 'Phone number is required' 
+                    : 'Phone number must be 9 digits';
+                phoneError.classList.add('show');
+                phoneInput.parentElement.classList.add('input-error');
+                return;
+            }
+            
+            // Must start with 7 or 1
+            const firstDigit = phone.charAt(0);
+            if (firstDigit !== '7' && firstDigit !== '1') {
+                isPhoneValid = false;
+                phoneError.textContent = 'Phone number must start with 7 or 1';
+                phoneError.classList.add('show');
+                phoneInput.parentElement.classList.add('input-error');
+                return;
+            }
+            
+            // Must not start with 0 (though this shouldn't happen with our formatting)
+            if (firstDigit === '0') {
+                isPhoneValid = false;
+                phoneError.textContent = 'Phone number cannot start with 0. Use format starting with 7 or 1';
+                phoneError.classList.add('show');
+                phoneInput.parentElement.classList.add('input-error');
+                return;
+            }
+            
+            // Check if it's a valid Kenyan prefix
+            const validPrefixes = ['70', '71', '72', '74', '75', '76', '77', '78', '79', '10', '11'];
+            const firstTwoDigits = phone.substring(0, 2);
+            
+            if (!validPrefixes.includes(firstTwoDigits)) {
+                // Warn but don't block - some new prefixes might not be in our list
+                console.warn('Uncommon phone prefix:', firstTwoDigits);
+            }
+            
+            // If all validations pass
+            isPhoneValid = true;
+            phoneError.classList.remove('show');
+            phoneInput.parentElement.classList.remove('input-error');
+        }
+        
+        // Update donate button state
+        function updateDonateButton() {
+            if (isAmountValid && isPhoneValid) {
+                donateBtn.disabled = false;
+                btnText.textContent = `Send M-PESA Request (KES ${selectedAmount.toLocaleString()})`;
+            } else {
+                donateBtn.disabled = true;
+                btnText.textContent = 'Send M-PESA Request';
+            }
+        }
+        
+        // Show status message
+        function showStatus(message, type = 'info') {
+            statusMessage.innerHTML = message;
+            statusMessage.className = `status-message ${type}`;
+            
+            // Auto-hide success messages after 8 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusMessage.style.display = 'none';
+                }, 8000);
+            }
+        }
+        
+        // Reset form
+        function resetForm() {
+            // Reset inputs
+            amountInput.value = '';
+            phoneInput.value = '';
+            
+            // Remove active class from suggestion buttons
+            suggestionButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Reset validation
+            isAmountValid = false;
+            isPhoneValid = false;
+            
+            // Reset errors
+            amountError.classList.remove('show');
+            phoneError.classList.remove('show');
+            amountInput.parentElement.classList.remove('input-error');
+            phoneInput.parentElement.classList.remove('input-error');
+            
+            // Reset button
+            donateBtn.disabled = true;
+            btnText.textContent = 'Send M-PESA Request';
+            donateBtn.innerHTML = `
+                <i class="fas fa-paper-plane"></i>
+                <span>Send M-PESA Request</span>
+            `;
+            
+            // Clear status message
+            statusMessage.innerHTML = '';
+            statusMessage.className = 'status-message';
+        }
+        
+        // API function - Lipana STK Push Integration
+        // Behavior:
+        // - By default the frontend will call a backend proxy at `/api/lipana/stk-push` (recommended).
+        // - For quick testing only, you may enable direct calls to Lipana by setting
+        //   `window.LIPANA_DIRECT = true` and `window.LIPANA_API_KEY = 'lip_sk_live_...'` (NOT recommended for production).
+
+        // Direct call to Lipana (for testing only; exposes secret if used in browser)
+        async function directLipanaPush(phone, amount, apiKey) {
+            const url = 'https://api.lipana.dev/v1/api/transactions/push-stk';
+            const resp = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': apiKey
+                },
+                body: JSON.stringify({ phone: phone, amount: amount })
+            });
+            return resp.json();
+        }
+
+        // sendToBackend: tries direct Lipana if explicitly enabled, otherwise calls your backend proxy
+        async function sendToBackend(phone, amount) {
+            try {
+                // If user explicitly enables direct Lipana usage (testing only)
+                if (window.LIPANA_DIRECT === true && window.LIPANA_API_KEY) {
+                    const lipanaResp = await directLipanaPush(phone, amount, window.LIPANA_API_KEY);
+                    if (lipanaResp && (lipanaResp.success === true || lipanaResp.ResponseCode === '0')) {
+                        return {
+                            success: true,
+                            transactionId: lipanaResp.data?.transactionId || lipanaResp.data?.checkoutRequestID || lipanaResp.checkoutRequestID || 'PENDING',
+                            message: lipanaResp.message || 'STK push sent to your phone. Please complete the payment on your phone.'
+                        };
+                    }
+                    throw new Error(lipanaResp.message || lipanaResp.ResponseDescription || 'Lipana STK push failed');
+                }
+
+                // Recommended: call your backend proxy which holds the Lipana secret
+                const response = await fetch('/api/lipana/stk-push', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone: phone, amount: amount })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    return {
+                        success: true,
+                        transactionId: data.data?.transactionId || data.data?.checkoutRequestID || data.checkoutRequestID || 'PENDING',
+                        message: data.message || 'STK push initiated successfully'
+                    };
+                } else {
+                    throw new Error(data.message || 'Payment initiation failed');
+                }
+            } catch (error) {
+                console.error('Payment error:', error);
+                throw error;
+            }
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
